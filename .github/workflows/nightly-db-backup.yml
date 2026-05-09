@@ -1,0 +1,24 @@
+name: Nightly Database Backup
+
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Dump database
+        run: |
+          mkdir -p database-backups
+          pg_dump "${{ secrets.DATABASE_URL }}" --format=custom --file="database-backups/secure-nest-$(date +%F).dump"
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-nest-db-backup
+          path: database-backups/*.dump
+          retention-days: 30
