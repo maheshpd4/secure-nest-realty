@@ -73,7 +73,11 @@ export default async function PropertyDetailPage({ params }: Props) {
           <div className="panel" style={{ marginTop: 18 }}>
             <div className="panel-body">
               <h2 className="compact-title">Video walkthrough</h2>
-              <iframe className="map" src={property.videoUrl} title={`${property.title} video`} allowFullScreen />
+              {property.videoUrl.endsWith(".mp4") ? (
+                <video className="map" src={property.videoUrl} title={`${property.title} video`} controls preload="metadata" />
+              ) : (
+                <iframe className="map" src={property.videoUrl} title={`${property.title} video`} allowFullScreen />
+              )}
             </div>
           </div>
         </section>

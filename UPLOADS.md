@@ -50,6 +50,17 @@ Then use these URLs in property records:
 /images/properties/bhogapuram-land-2.png
 ```
 
+Current Bhogapuram property files:
+
+```text
+/images/properties/near-bhogapuram-1-2-acre-land-01.jpeg
+/images/properties/near-bhogapuram-1-2-acre-land-02.jpeg
+/images/properties/near-bhogapuram-1-2-acre-land-03.jpeg
+/images/properties/near-bhogapuram-1-2-acre-land-04.jpeg
+/images/properties/near-bhogapuram-1-2-acre-land-05.jpeg
+/videos/near-bhogapuram-1-2-acre-land.mp4
+```
+
 ## Live property records
 
 The dummy listings have been removed. Add real listings in Supabase using the `properties` and `property_images` tables from `supabase/schema.sql`.
