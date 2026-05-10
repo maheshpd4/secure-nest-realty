@@ -7,6 +7,7 @@ Freeware MVP scaffold for a verified real-estate discovery and CRM product in Vi
 - Next.js App Router frontend with property discovery, detail pages, seller onboarding, CRM dashboard, and freeware ops page.
 - WhatsApp `wa.me` enquiry links instead of paid WhatsApp Business API.
 - OpenStreetMap embeds instead of Google Maps.
+- Local Vizag landing image at `public/images/vizag.png`.
 - Supabase-ready schema covering the thirteen PRD entities.
 - Lead API route that writes to Supabase when environment variables are present and mirrors to a Google Apps Script webhook.
 - GitHub Actions workflows for Supabase keep-warm and nightly `pg_dump` backup.
@@ -38,6 +39,10 @@ Required for a full backend run:
 2. Run `supabase/schema.sql` in the SQL editor.
 3. Create private storage buckets for seller documents and public or Cloudinary-backed image URLs for listing images.
 4. Use email OTP or magic links. Avoid SMS OTP for the freeware MVP.
+
+## Property photos
+
+See `UPLOADS.md`. Use Cloudinary for public listing photos, Supabase Storage for documents, or `public/images/properties` for local static testing.
 
 ## Google Sheets mirror
 

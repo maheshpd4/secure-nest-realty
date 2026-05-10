@@ -25,16 +25,23 @@ export default function HomePage() {
         <div className="section-head">
           <div>
             <h2>Featured properties</h2>
-            <p>Seed listings demonstrate the MVP discovery, verification, enquiry, and CRM workflows.</p>
+            <p>Your real listings will appear here after you add property records and photo URLs.</p>
           </div>
           <Link className="btn btn-outline" href="/properties">All listings</Link>
         </div>
-        <div className="grid">
-          {featured.map((property) => <PropertyCard key={property.id} property={property} />)}
-        </div>
+        {featured.length > 0 ? (
+          <div className="grid">
+            {featured.map((property) => <PropertyCard key={property.id} property={property} />)}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <h3>No properties published yet</h3>
+            <p className="muted">Upload your property photos to Cloudinary or Supabase Storage, then add the listing rows in Supabase. For local testing, place photos in <strong>public/images/properties</strong>.</p>
+          </div>
+        )}
         <section className="stats" style={{ marginTop: 34 }}>
-          <div className="stat"><ShieldCheck color="#0f766e" /><strong>100%</strong><span className="muted">Listings marked for verification workflow</span></div>
-          <div className="stat"><MessageCircle color="#0f766e" /><strong>₹0</strong><span className="muted">WhatsApp click-to-chat communication cost</span></div>
+          <div className="stat"><ShieldCheck color="#0f766e" /><strong>Ready</strong><span className="muted">Verification workflow prepared</span></div>
+          <div className="stat"><MessageCircle color="#0f766e" /><strong>Rs 0</strong><span className="muted">WhatsApp click-to-chat communication cost</span></div>
           <div className="stat"><BadgeCheck color="#0f766e" /><strong>13</strong><span className="muted">Supabase-ready database entities</span></div>
           <div className="stat"><ArrowRight color="#0f766e" /><strong>10x</strong><span className="muted">PRD traffic headroom before paid tiers</span></div>
         </section>

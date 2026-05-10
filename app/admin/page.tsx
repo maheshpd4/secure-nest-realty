@@ -51,6 +51,11 @@ export default function AdminPage() {
                   <td>{lead.createdAt}</td>
                 </tr>
               ))}
+              {leads.length === 0 ? (
+                <tr>
+                  <td colSpan={8}>No leads yet. Real enquiries will appear here after Supabase is connected.</td>
+                </tr>
+              ) : null}
             </tbody>
           </table>
         </div>
